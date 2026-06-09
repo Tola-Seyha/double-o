@@ -1,5 +1,6 @@
 import 'package:double_o/core/constants/color_constant.dart';
-import 'package:flutter/material.dart'; 
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class SigninScreen extends StatefulWidget {
   const SigninScreen({super.key});
@@ -55,7 +56,7 @@ class _SigninScreenState extends State<SigninScreen> {
                 key: _formKey,
                 child: Column(
                   children: [
-                    Text(
+                    const Text(
                       "Wellcome Back",
                       style: TextStyle(
                         fontSize: 28,
@@ -73,7 +74,7 @@ class _SigninScreenState extends State<SigninScreen> {
                         ),
                       ),
                     ),
-                    SizedBox(height: 10),
+                    const SizedBox(height: 10),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 14.0),
                       child: Row(
@@ -86,9 +87,9 @@ class _SigninScreenState extends State<SigninScreen> {
                             ),
                           ),
                         ],
-                      ),
+                      ), 
                     ),
-                    SizedBox(height: 10),
+                    const SizedBox(height: 10),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 14.0),
                       child: Container(
@@ -104,9 +105,11 @@ class _SigninScreenState extends State<SigninScreen> {
                             ),
                           ],
                         ),
-
                         child: TextFormField(
                           controller: _emailCtrl,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.deny(RegExp(r'\s')),
+                          ],
                           onTapOutside: (event) {
                             FocusScope.of(context).unfocus();
                           },
@@ -119,19 +122,17 @@ class _SigninScreenState extends State<SigninScreen> {
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
-                              borderSide: BorderSide(
-                                color: colorScheme.primary,
-                              ),
+                              borderSide: BorderSide.none,
                             ),
                           ),
                           validator: (value) =>
                               value!.isNotEmpty && value.contains('@')
                               ? null
-                              : "Please input invalid email",
+                              : ("Please enter a valid email"),
                         ),
                       ),
                     ),
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 14.0),
                       child: Row(
@@ -146,7 +147,7 @@ class _SigninScreenState extends State<SigninScreen> {
                         ],
                       ),
                     ),
-                    SizedBox(height: 10),
+                    const SizedBox(height: 10),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 14.0),
                       child: Container(
@@ -169,6 +170,9 @@ class _SigninScreenState extends State<SigninScreen> {
                           onTapOutside: (event) {
                             FocusScope.of(context).unfocus();
                           },
+                          inputFormatters: [
+                            FilteringTextInputFormatter.deny(RegExp(r'\s')),
+                          ],
                           decoration: InputDecoration(
                             hintText: "eg: password123",
                             isDense: true,
@@ -196,43 +200,44 @@ class _SigninScreenState extends State<SigninScreen> {
                               ),
                             ),
                           ),
+                          validator: (value) => value!.trim().length > 6
+                              ? null
+                              : "Please input invalid password",
                         ),
                       ),
                     ),
-                    SizedBox(height: 10),
-
-                    Padding(  
+                    const SizedBox(height: 10),
+                    Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 14),
-                      child: Align( 
-                        alignment: Alignment.centerRight ,
+                      child: Align(
+                        alignment: Alignment.centerRight,
                         child: GestureDetector(
-                          child: Text(  
+                          child: Text(
                             "Forgot Password?",
                             style: TextStyle(
                               fontSize: 14,
-                              fontWeight: FontWeight.bold,  
-                              color: colorScheme.primary
+                              fontWeight: FontWeight.bold,
+                              color: colorScheme.primary,
                             ),
                           ),
                         ),
                       ),
-                    ), 
-
-                    SizedBox(height: 20),
+                    ),
+                    const SizedBox(height: 20),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 14.0),
                       child: SizedBox(
                         width: double.infinity,
-
                         child: FilledButton(
                           style: FilledButton.styleFrom(
                             backgroundColor: colorScheme.primary,
                             padding: EdgeInsets.symmetric(vertical: 15),
                           ),
-
-                          onPressed: () {},
+                          onPressed: () {
+                            if (_formKey.currentState!.validate()) {}
+                          },
                           child: Text(
-                            "Sign up".toUpperCase(),
+                            "Sign in".toUpperCase(),
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
@@ -241,8 +246,42 @@ class _SigninScreenState extends State<SigninScreen> {
                           ),
                         ),
                       ),
-                    ),  
+                    ),
                   ],
+                ),
+              ),
+              const SizedBox(height: 20),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14.0),
+                child: Row(
+                  children: [
+                    const Expanded(child: Divider()),
+                    const Text("Don't have an account?"),
+                    const Expanded(child: Divider()),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14.0),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: colorScheme.secondary,
+                      padding: EdgeInsets.symmetric(vertical: 15),
+                    ),
+                    onPressed: () {},
+                    child: Text(
+                      "Sign up".toUpperCase(),
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: colorScheme.onSecondary,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ],
