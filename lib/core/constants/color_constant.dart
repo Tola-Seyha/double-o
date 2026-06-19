@@ -4,20 +4,20 @@ final ColorScheme colorScheme = ColorScheme(
   brightness: Brightness.light,
   
   // Primary (Periwinkle Blue)
-  primary: const Color(0xFF6366F1),
+  primary: const Color(0xFF4648D4), 
   onPrimary: const Color(0xFFFFFFFF),
   
   // Secondary (Soft Off-White/Blue Canvas)
   secondary: const Color(0xFFEEF2FF),
-  onSecondary: const Color(0xFF0F172A), 
+  onSecondary: const Color(0xFF2C313A), 
   
-  // Tertiary (Sage / Deep Slate Canvas Accent)
-  tertiary: const Color(0xFFF0FDF4),
-  onTertiary: const Color(0xFF64748B),
+  // Tertiary (Sage / Deep Slate Canvas Accent) 
+  tertiary: const Color(0xFFF8F9FF),
+  onTertiary: const Color(0xFF27332D),  
 
   // Background Surfaces (Clean light-grayish canvas)
-  surface: const Color(0xFFF8FAFC), 
-  onSurface: const Color(0xFF0F172A), // Crisp near-black text for "Aa" headlines
+  surface: const Color(0xFF64748B), 
+  onSurface: const Color(0xFF213145), // Crisp near-black text for "Aa" headlines
   
   // Error (Red action button shown in the UI)
   error: const Color(0xFFDC2626),
