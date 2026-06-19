@@ -1,5 +1,6 @@
-import 'package:double_o/core/constants/color_constant.dart';
-import 'package:double_o/features/auth/signin_screen.dart';
+ 
+ 
+import 'package:double_o/features/widgets/navigationbar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -14,15 +15,12 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {   
     return MaterialApp(   
-      debugShowCheckedModeBanner: false,    
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: colorScheme.surface), 
-        
+      debugShowCheckedModeBanner: false,  
+      theme:   ThemeData( 
+        // colorScheme: ColorScheme.fromSeed(seedColor: colorScheme.surface),  
         textTheme: GoogleFonts.plusJakartaSansTextTheme() 
-      ),
-      
-
-      home: SigninScreen(),
+      ), 
+      home: const NavigationbarWidget(), 
       
     );
   }
